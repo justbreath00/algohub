@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dijkstra Algorithm Animation</title>
+<style>
+body {
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+h1 { 
+    margin-bottom: 20px;
+    color: #4CAF50;
+}
+
+.array-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+    max-width: 1000px;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+.box {
+    width: 32px;
+    height: 32px;
+    background: #222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    border-radius: 4px;
+    transition: 0.3s, transform 0.3s;
+}
+
+.box.active { background: #ff9800; transform: scale(1.2); }
+.box.visited { background: #2196f3; transform: scale(1.1); }
+.box.shortest { background: #4caf50; transform: scale(1.1); }
+
+button {
+    padding: 10px 18px;
+    background: #444;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+button:hover { background: #555; }
+
+.algo-description {
+    max-width: 1000px;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #ccc;
+    line-height: 1.5;
+}
+
+.algo-container {
+    display: flex;
+    gap: 20px;
+    max-width: 1200px;
+    width: 100%;
+    margin: 20px 0 40px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.code-box {
+    background: #1b1b1b;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    overflow-x: auto;
+    white-space: pre;
+    width: 48%;
+    min-width: 400px;
+    box-sizing: border-box;
+}
+
+.code-box h3 { margin-top: 0; color: #4CAF50; }
+
+@media (max-width: 1000px) {
+    .algo-container { flex-direction: column; align-items: center; }
+    .code-box { width: 90%; min-width: auto; }
+}
+
+@media (max-width: 768px) {
+    .array-container { justify-content: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<a href="index.html">
+  <button>Go Back</button>
+</a>
+
+<h1>Dijkstra Algorithm Animation</h1>
+<div class="array-container" id="arrayContainer"></div>
+<button id="startBtn">Start Dijkstra</button>
+
+<div class="algo-description">
+Dijkstra's algorithm finds the shortest path from a source node to all other nodes in a weighted graph. Nodes are represented as boxes and distance updates are visualized in real time.
+</div>
+
+<div class="algo-container">
+<div class="code-box">
+<h3>Python Code</h3>
+import heapq
+
+def dijkstra(graph, start):
+    distances = {node: float('inf') for node in graph}
+    distances[start] = 0
+    pq = [(0, start)]
+    while pq:
+        current_distance, current_node = heapq.heappop(pq)
+        if current_distance > distances[current_node]:
+            continue
+        for neighbor, weight in graph[current_node].items():
+            distance = current_distance + weight
+            if distance < distances[neighbor]:
+                distances[neighbor] = distance
+                heapq.heappush(pq, (distance, neighbor))
+    return distances
+</div>
+
+<div class="code-box">
+<h3>Pseudocode</h3>
+DIJKSTRA(graph, start):
+    distances = {node: INFINITY for node in graph}
+    distances[start] = 0
+    pq = PRIORITY_QUEUE((0, start))
+    WHILE pq not empty:
+        current_distance, current_node = POP(pq)
+        IF current_distance > distances[current_node] CONTINUE
+        FOR neighbor, weight IN graph[current_node]:
+            distance = current_distance + weight
+            IF distance < distances[neighbor]:
+                distances[neighbor] = distance
+                PUSH(pq, (distance, neighbor))
+    RETURN distances
+</div>
+</div>
+
+<script>
+const arraySize = 29;
+const container = document.getElementById("arrayContainer");
+const btn = document.getElementById("startBtn");
+let boxes = [];
+let distances = [];
+let visited = [];
+
+function createBoxes() {
+    container.innerHTML = "";
+    boxes = [];
+    distances = Array(arraySize).fill(Infinity);
+    visited = Array(arraySize).fill(false);
+    for(let i=0;i<arraySize;i++){
+        const box = document.createElement("div");
+        box.className = "box";
+        box.textContent = i;
+        container.appendChild(box);
+        boxes.push(box);
+    }
+}
+
+async function dijkstraAnimation() {
+    distances[0]=0;
+    for(let count=0;count<arraySize;count++){
+        let minDist=Infinity;
+        let u=-1;
+        for(let i=0;i<arraySize;i++){
+            if(!visited[i] && distances[i]<minDist){
+                minDist=distances[i];
+                u=i;
+            }
+        }
+        if(u===-1) break;
+        visited[u]=true;
+        boxes[u].classList.add("visited");
+        for(let v=0;v<arraySize;v++){
+            if(!visited[v]){
+                let weight=Math.floor(Math.random()*10)+1;
+                if(distances[u]+weight<distances[v]){
+                    distances[v]=distances[u]+weight;
+                    boxes[v].classList.add("active");
+                    boxes[v].textContent=v;
+                    await new Promise(r=>setTimeout(r,50));
+                    boxes[v].classList.remove("active");
+                }
+            }
+        }
+        boxes[u].classList.add("shortest");
+        await new Promise(r=>setTimeout(r,50));
+    }
+}
+
+btn.addEventListener("click", ()=>{
+    createBoxes();
+    dijkstraAnimation();
+});
+
+createBoxes();
+</script>
+
+</body>
+</html>

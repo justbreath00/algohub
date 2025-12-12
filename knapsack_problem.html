@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knapsack Problem Animation</title>
+<style>
+body {
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+h1 { 
+    margin-bottom: 20px;
+    color: #4CAF50;
+}
+
+.array-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+    max-width: 1000px;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+.box {
+    width: 40px;
+    height: 40px;
+    background: #222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 10px;
+    border-radius: 4px;
+    transition: 0.3s, transform 0.3s;
+}
+
+.box.active { background: #ff9800; transform: scale(1.2); }
+.box.selected { background: #4caf50; transform: scale(1.1); }
+
+button {
+    padding: 10px 18px;
+    background: #444;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+button:hover { background: #555; }
+
+.algo-description {
+    max-width: 1000px;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #ccc;
+    line-height: 1.5;
+}
+
+.algo-container {
+    display: flex;
+    gap: 20px;
+    max-width: 1200px;
+    width: 100%;
+    margin: 20px 0 40px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.code-box {
+    background: #1b1b1b;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    overflow-x: auto;
+    white-space: pre;
+    width: 48%;
+    min-width: 400px;
+    box-sizing: border-box;
+}
+
+.code-box h3 { margin-top: 0; color: #4CAF50; }
+
+@media (max-width: 1000px) {
+    .algo-container { flex-direction: column; align-items: center; }
+    .code-box { width: 90%; min-width: auto; }
+}
+
+@media (max-width: 768px) {
+    .array-container { justify-content: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<a href="index.html">
+  <button>Go Back</button>
+</a>
+
+<h1>0/1 Knapsack Problem Animation</h1>
+<div class="array-container" id="arrayContainer"></div>
+<button id="startBtn">Start Knapsack</button>
+
+<div class="algo-description">
+0/1 Knapsack problem: select items to maximize value without exceeding weight limit. Boxes represent items with random weights and values.
+</div>
+
+<div class="algo-container">
+<div class="code-box">
+<h3>Python Code</h3>
+def knapsack(weights, values, W):
+    n = len(weights)
+    dp = [[0]*(W+1) for _ in range(n+1)]
+    for i in range(1,n+1):
+        for w in range(1,W+1):
+            if weights[i-1] <= w:
+                dp[i][w] = max(dp[i-1][w], values[i-1]+dp[i-1][w-weights[i-1]])
+            else:
+                dp[i][w] = dp[i-1][w]
+    return dp[n][W]
+
+weights = [2,5,3,...,4]
+values = [3,7,4,...,5]
+W = 15
+print(knapsack(weights, values, W))
+</div>
+
+<div class="code-box">
+<h3>Pseudocode</h3>
+Start KNAPSACK with weights, values, W
+
+1. n = LENGTH(weights)
+2. Create dp table of size (n+1) x (W+1) filled with 0
+
+3. FOR i = 1 TO n:
+       FOR w = 1 TO W:
+           IF weights[i-1] <= w:
+               dp[i][w] = MAX(
+                   dp[i-1][w], 
+                   values[i-1] + dp[i-1][w-weights[i-1]]
+               )
+           ELSE:
+               dp[i][w] = dp[i-1][w]
+
+4. RETURN dp[n][W]
+</div>
+
+</div>
+
+<script>
+const arraySize = 29;
+const container = document.getElementById("arrayContainer");
+const btn = document.getElementById("startBtn");
+let boxes = [];
+let weights = [];
+let values = [];
+let W = 50;
+
+function createBoxes() {
+    container.innerHTML = "";
+    boxes = [];
+    weights = [];
+    values = [];
+    for(let i=0;i<arraySize;i++){
+        let weight = Math.floor(Math.random()*10)+1;
+        let value = Math.floor(Math.random()*20)+1;
+        weights.push(weight);
+        values.push(value);
+        const box = document.createElement("div");
+        box.className = "box";
+        box.textContent = weight+"|"+value;
+        container.appendChild(box);
+        boxes.push(box);
+    }
+}
+
+async function knapsackAnimation(){
+    let n = arraySize;
+    let dp = Array.from({length:n+1},()=>Array(W+1).fill(0));
+    for(let i=1;i<=n;i++){
+        for(let w=1;w<=W;w++){
+            boxes[i-1].classList.add("active");
+            await new Promise(r=>setTimeout(r,50));
+            if(weights[i-1]<=w){
+                dp[i][w]=Math.max(dp[i-1][w], values[i-1]+dp[i-1][w-weights[i-1]]);
+            } else dp[i][w]=dp[i-1][w];
+            boxes[i-1].classList.remove("active");
+        }
+    }
+    let res = dp[n][W];
+    let w=W;
+    for(let i=n;i>0 && res>0;i--){
+        if(res != dp[i-1][w]){
+            boxes[i-1].classList.add("selected");
+            res -= values[i-1];
+            w -= weights[i-1];
+            await new Promise(r=>setTimeout(r,100));
+        }
+    }
+}
+
+btn.addEventListener("click", ()=>{
+    createBoxes();
+    knapsackAnimation();
+});
+
+createBoxes();
+</script>
+
+</body>
+</html>

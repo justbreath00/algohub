@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quick Sort Animation</title>
+<style>
+body {
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+h1 { 
+    margin-bottom: 20px;
+    color: #4CAF50;
+}
+
+.array-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+    max-width: 1000px;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+.box {
+    width: 40px;
+    height: 40px;
+    background: #222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    border-radius: 4px;
+    transition: 0.3s, transform 0.3s;
+}
+
+.box.active { background: #ff9800; transform: scale(1.2); }
+.box.sorted { background: #4caf50; transform: scale(1.1); }
+
+button {
+    padding: 10px 18px;
+    background: #444;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+button:hover { background: #555; }
+
+.algo-description {
+    max-width: 1000px;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #ccc;
+    line-height: 1.5;
+}
+
+.algo-container {
+    display: flex;
+    gap: 20px;
+    max-width: 1200px;
+    width: 100%;
+    margin: 20px 0 40px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.code-box {
+    background: #1b1b1b;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    overflow-x: auto;
+    white-space: pre;
+    width: 48%;
+    min-width: 400px;
+    box-sizing: border-box;
+}
+
+.code-box h3 { margin-top: 0; color: #4CAF50; }
+
+@media (max-width: 1000px) {
+    .algo-container { flex-direction: column; align-items: center; }
+    .code-box { width: 90%; min-width: auto; }
+}
+
+@media (max-width: 768px) {
+    .array-container { justify-content: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<a href="index.html">
+  <button>Go Back</button>
+</a>
+
+<h1>Quick Sort Animation</h1>
+<div class="array-container" id="arrayContainer"></div>
+<button id="startBtn">Start Quick Sort</button>
+
+<div class="algo-description">
+Quick Sort is a divide-and-conquer algorithm that selects a pivot element and partitions the array such that elements smaller than the pivot go left and larger go right, then recursively sorts the partitions.
+</div>
+
+<div class="algo-container">
+<div class="code-box">
+<h3>Python Code</h3>
+def quick_sort(arr):
+    if len(arr) <= 1:
+        return arr
+    pivot = arr[len(arr)//2]
+    left = [x for x in arr if x < pivot]
+    middle = [x for x in arr if x == pivot]
+    right = [x for x in arr if x > pivot]
+    return quick_sort(left) + middle + quick_sort(right)
+
+arr = [50,23,1,45,...,2]
+arr = quick_sort(arr)
+print(arr)
+</div>
+
+<div class="code-box">
+<h3>Pseudocode</h3>
+Start QUICK_SORT with arr
+
+1. IF LENGTH(arr) <= 1:
+       RETURN arr
+
+2. pivot = arr[LENGTH(arr) // 2]
+
+3. left = all ELEMENTS in arr < pivot
+4. middle = all ELEMENTS in arr == pivot
+5. right = all ELEMENTS in arr > pivot
+
+6. CALL QUICK_SORT(left)
+7. CALL QUICK_SORT(right)
+
+8. RETURN CONCATENATION of QUICK_SORT(left) + middle + QUICK_SORT(right)
+</div>
+
+</div>
+
+<script>
+const arraySize = 29;
+const container = document.getElementById("arrayContainer");
+const btn = document.getElementById("startBtn");
+let boxes = [];
+let arr = [];
+
+function createBoxes() {
+    arr = Array.from({length: arraySize}, () => Math.floor(Math.random()*100)+1);
+    container.innerHTML = "";
+    boxes = [];
+    arr.forEach(num => {
+        const box = document.createElement("div");
+        box.className = "box";
+        box.textContent = num;
+        container.appendChild(box);
+        boxes.push(box);
+    });
+}
+
+async function quickSortAnimation(start=0, end=arr.length-1){
+    if(start>=end) return;
+    let pivot = arr[end];
+    let i = start;
+    for(let j=start;j<end;j++){
+        boxes[j].classList.add("active");
+        if(arr[j]<pivot){
+            [arr[i],arr[j]]=[arr[j],arr[i]];
+            boxes[i].textContent = arr[i];
+            boxes[j].textContent = arr[j];
+            i++;
+        }
+        await new Promise(r=>setTimeout(r,50));
+        boxes[j].classList.remove("active");
+    }
+    [arr[i],arr[end]]=[arr[end],arr[i]];
+    boxes[i].textContent = arr[i];
+    boxes[end].textContent = arr[end];
+    await quickSortAnimation(start,i-1);
+    await quickSortAnimation(i+1,end);
+    for(let k=start;k<=end;k++) boxes[k].classList.add("sorted");
+}
+
+btn.addEventListener("click", ()=>{
+    createBoxes();
+    quickSortAnimation();
+});
+
+createBoxes();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fibonacci Sequence Animation</title>
+<style>
+body {
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+h1 { 
+    margin-bottom: 20px;
+    color: #4CAF50;
+}
+
+.array-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+    max-width: 1000px;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+.box {
+    width: 32px;
+    height: 32px;
+    background: #222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    border-radius: 4px;
+    transition: 0.3s, transform 0.3s;
+}
+
+.box.active { background: #ff9800; transform: scale(1.2); }
+.box.filled { background: #4caf50; transform: scale(1.1); }
+
+button {
+    padding: 10px 18px;
+    background: #444;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+button:hover { background: #555; }
+
+.algo-description {
+    max-width: 1000px;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #ccc;
+    line-height: 1.5;
+}
+
+.algo-container {
+    display: flex;
+    gap: 20px;
+    max-width: 1200px;
+    width: 100%;
+    margin: 20px 0 40px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.code-box {
+    background: #1b1b1b;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    overflow-x: auto;
+    white-space: pre;
+    width: 48%;
+    min-width: 400px;
+    box-sizing: border-box;
+}
+
+.code-box h3 { margin-top: 0; color: #4CAF50; }
+
+@media (max-width: 1000px) {
+    .algo-container { flex-direction: column; align-items: center; }
+    .code-box { width: 90%; min-width: auto; }
+}
+
+@media (max-width: 768px) {
+    .array-container { justify-content: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<a href="index.html">
+  <button>Go Back</button>
+</a>
+
+<h1>Fibonacci Sequence Animation</h1>
+<div class="array-container" id="arrayContainer"></div>
+<button id="startBtn">Generate Fibonacci</button>
+
+<div class="algo-description">
+Fibonacci sequence: each number is the sum of the two preceding numbers. Boxes are filled one by one to visualize the sequence.
+</div>
+
+<div class="algo-container">
+<div class="code-box">
+<h3>Python Code</h3>
+def fibonacci(n):
+    seq = [0,1]
+    for i in range(2,n):
+        seq.append(seq[i-1]+seq[i-2])
+    return seq[:n]
+
+n = 29
+fib_seq = fibonacci(n)
+print(fib_seq)
+</div>
+
+<div class="code-box">
+<h3>Pseudocode</h3>
+Start Fibonacci with n
+
+1. seq = [0, 1]
+
+2. For i = 2 to n-1:
+    a. next_number = seq[i-1] + seq[i-2]
+    b. append next_number to seq
+
+3. Return seq
+</div>
+
+
+<script>
+const arraySize = 29;
+const container = document.getElementById("arrayContainer");
+const btn = document.getElementById("startBtn");
+let boxes = [];
+
+function createBoxes() {
+    container.innerHTML = "";
+    boxes = [];
+    for(let i=0;i<arraySize;i++){
+        const box = document.createElement("div");
+        box.className = "box";
+        box.textContent = "";
+        container.appendChild(box);
+        boxes.push(box);
+    }
+}
+
+async function fibonacciAnimation(){
+    let seq = [0,1];
+    boxes[0].textContent=0;
+    boxes[0].classList.add("filled");
+    boxes[1].textContent=1;
+    boxes[1].classList.add("filled");
+    for(let i=2;i<arraySize;i++){
+        boxes[i].classList.add("active");
+        await new Promise(r=>setTimeout(r,100));
+        let val = seq[i-1]+seq[i-2];
+        seq.push(val);
+        boxes[i].textContent=val;
+        boxes[i].classList.remove("active");
+        boxes[i].classList.add("filled");
+    }
+}
+
+btn.addEventListener("click", ()=>{
+    createBoxes();
+    fibonacciAnimation();
+});
+
+createBoxes();
+</script>
+
+</body>
+</html>

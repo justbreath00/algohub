@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AlgoHub - Home</title>
+<style>
+body {
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    width: 100%;
+    background: #1b1b1b;
+    padding: 30px 20px;
+    text-align: center;
+    border-bottom: 2px solid #333;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+    color: #4CAF50;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    width: 100%;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+.box {
+    background: #1b1b1b;
+    padding: 30px 10px;
+    border-radius: 10px;
+    border: 1px solid #333;
+    text-align: center;
+    transition: 0.2s ease;
+    cursor: pointer;
+}
+
+.box:hover {
+    background: #2c2c2c;
+    transform: translateY(-5px);
+    border-color: #4CAF50;
+}
+
+.box a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    display: block;
+}
+
+.box a:hover {
+    color: #4CAF50;
+}
+
+@media (max-width: 768px) {
+    header h1 { font-size: 26px; }
+    .box { padding: 20px 5px; }
+    .box a { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>AlgoHub</h1>
+</header>
+
+<div class="container">
+    <div class="box"><a href="binary_search.html">Binary Search</a></div>
+    <div class="box"><a href="bubble_sort.html">Bubble Sort</a></div>
+    <div class="box"><a href="merge_sort.html">Merge Sort</a></div>
+    <div class="box"><a href="quick_sort.html">Quick Sort</a></div>
+    <div class="box"><a href="heap_sort.html">Heap Sort</a></div>
+    <div class="box"><a href="dijkstra_algorithm.html">Dijkstra Algorithm</a></div>
+    <div class="box"><a href="dfs.html">Depth-First Search</a></div>
+    <div class="box"><a href="bfs.html">Breadth-First Search</a></div>
+    <div class="box"><a href="knapsack_problem.html">Knapsack Problem</a></div>
+    <div class="box"><a href="fibonacci.html">Fibonacci</a></div>
+</div>
+
+</body>
+</html>

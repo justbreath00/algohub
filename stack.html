@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stack Animation</title>
+<style>
+body {
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    margin: 0;
+}
+h1 { margin-bottom: 20px; text-align: center; }
+.algo-section {
+    width: 100%;
+    max-width: 400px;
+    background: #1b1b1b;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #333;
+    margin-bottom: 30px;
+    box-sizing: border-box;
+}
+.algo-description {
+    background: #222;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    margin-bottom: 15px;
+}
+.stack-box {
+    width: 100%;
+    max-width: 150px;
+    height: 260px;
+    margin: 20px auto;
+    border: 2px solid #fff;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    padding: 10px;
+    gap: 5px;
+}
+.stack-item {
+    width: 70%;
+    padding: 10px;
+    background: #4caf50;
+    color: white;
+    text-align: center;
+    border-radius: 6px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.3s ease;
+}
+.stack-item.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+.stack-item.pop {
+    opacity: 0;
+    transform: translateY(-20px);
+}
+.code-box {
+    background: #0e0e0e;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    overflow-x: auto;
+    white-space: pre;
+    margin-top: 15px;
+}
+@media (max-width: 480px) {
+    .stack-box { max-width: 120px; height: 220px; }
+    .stack-item { font-size: 14px; }
+    .algo-section { padding: 15px; }
+}
+</style>
+</head>
+<body>
+<h1>Stack — Push & Pop Animation</h1>
+<div class="algo-section">
+    <div class="algo-description">
+        Stack is a linear data structure which follows <strong>LIFO</strong> (Last In First Out) principle. 
+        The last element added to the stack will be the first one to be removed. It is commonly used for 
+        function calls, undo operations, and expression evaluation.
+    </div>
+    <div class="stack-box" id="stackBox"></div>
+    <h3>Python Code</h3>
+    <div class="code-box">
+class Stack:
+    def __init__(self):
+        self.items = []
+
+    def push(self, x):
+        self.items.append(x)
+
+    def pop(self):
+        if not self.items:
+            return None
+        return self.items.pop()
+
+s = Stack()
+s.push(10)
+s.push(20)
+s.push(30)
+print(s.pop())
+    </div>
+    <h3>Pseudocode</h3>
+    <div class="code-box">
+PUSH(x):
+    ADD x TO TOP OF STACK
+
+POP():
+    IF STACK EMPTY:
+        RETURN NULL
+    ELSE:
+        REMOVE AND RETURN TOP ELEMENT
+    </div>
+</div>
+<script>
+const stackBox = document.getElementById("stackBox");
+let counter = 1;
+function pushAnimation() {
+    const item = document.createElement("div");
+    item.classList.add("stack-item");
+    item.textContent = counter++;
+    stackBox.appendChild(item);
+    setTimeout(() => item.classList.add("show"), 10);
+}
+function popAnimation() {
+    if (!stackBox.lastElementChild) return;
+    const item = stackBox.lastElementChild;
+    item.classList.add("pop");
+    setTimeout(() => item.remove(), 300);
+}
+setInterval(() => {
+    const items = stackBox.children.length;
+    if (items < 4) {
+        pushAnimation();
+    } else {
+        popAnimation();
+    }
+}, 800);
+</script>
+</body>
+</html>
